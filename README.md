@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Baskets (Ostium Hackathon)
 
-## Getting Started
+Baskets is a web app for creating and investing in thematic multi-asset baskets on top of Ostium markets.
 
-First, run the development server:
+Each basket defines:
+
+- a set of assets/pairs
+- capital allocation per asset
+- projected return
+- leverage profile (safety-capped at 5x in UI)
+
+Users can:
+
+- browse predefined + locally created baskets
+- open basket detail pages
+- preview investment amount split + leverage breakdown
+- simulate invest/close flows for demo
+
+## Current demo behavior
+
+- **Invest** and **Close** currently run as demo flows in UI/local storage.
+- Production `openTrade` / `closeTrade` loop logic is intentionally kept as commented blocks in code for demo narration.
+- Local basket publishing and portfolio positions are persisted in browser `localStorage`.
+
+## Run locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local` with required values (see below).
+
+3. Start dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Builder SDK environment variables
 
-## Learn More
+This project is configured for **Arbitrum Sepolia testnet** using **Delegate + Gasless** mode.
 
-To learn more about Next.js, take a look at the following resources:
+Required:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+TRADER_ADDRESS=0xYourTraderAddress
+DELEGATE_PRIVATE_KEY=0xYourDelegatePrivateKey
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Recommended:
 
-## Deploy on Vercel
+```bash
+PIMLICO_URL=https://builder.ostium.io/v1/pimlico/sponsor?chainId=421614
+ARB_RPC_URL=https://sepolia-rollup.arbitrum.io/rpc
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Example `.env.local`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+TRADER_ADDRESS=
+DELEGATE_PRIVATE_KEY=
+PIMLICO_URL=https://builder.ostium.io/v1/pimlico/sponsor?chainId=421614
+```
+
+## Notes
+
+- Never expose private keys in client-side code.
+- Keep `.env.local` out of version control.
+- Wallet connect UI supports MetaMask + other injected wallets.
